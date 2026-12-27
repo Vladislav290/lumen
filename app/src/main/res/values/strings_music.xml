@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="style_warp">Warp</string>
+    <string name="style_warp_desc">Stars rushing by at the speed of light.</string>
+    <string name="style_pyramid">Pyramid</string>
+    <string name="style_pyramid_desc">A pyramid of glowing grains turning in the dark.</string>
+    <string name="style_vortex">Vortex</string>
+    <string name="style_vortex_desc">Everything slides down a funnel.</string>
+    <string name="style_black_hole">Black Hole</string>
+    <string name="style_black_hole_desc">A black hole bending the light of its own disk.</string>
+    <string name="style_helix">Helix</string>
+    <string name="style_helix_desc">Two strands of dots winding round each other.</string>
+    <string name="style_saturn">Saturn</string>
+    <string name="style_saturn_desc">A planet of dots with rings.</string>
+    <string name="style_stars">Constellations</string>
+    <string name="style_stars_desc">Stars that find each other and draw lines.</string>
+    <string name="style_flare">Flare</string>
+    <string name="style_flare_desc">One star flares up and throws sparks.</string>
+    <string name="style_terrain">Terrain</string>
+    <string name="style_terrain_desc">Hills of dots rolling closer.</string>
+    <string name="style_cloth">Cloth</string>
+    <string name="style_cloth_desc">A net of light pulled by slow hands.</string>
+    <string name="style_bars">Equalizer</string>
+    <string name="style_bars_desc">The spectrum of the song as thin bars.</string>
+    <string name="style_orbit">Orbit</string>
+    <string name="style_orbit_desc">The spectrum bent into a circle. A beat sends out a ring.</string>
+    <string name="style_ascii_donut">ASCII Donut</string>
+    <string name="style_ascii_donut_desc">The famous doughnut of characters.</string>
+    <string name="style_ascii_globe">ASCII Planet</string>
+    <string name="style_ascii_globe_desc">A world of characters slowly turning.</string>
+    <string name="style_ascii_bars">ASCII Spectrum</string>
+    <string name="style_ascii_bars_desc">The spectrum typed on a terminal.</string>
+    <string name="style_ascii_eye">ASCII Eye</string>
+    <string name="style_ascii_eye_desc">An eye that looks around and blinks.</string>
+    <string name="react">React to music</string>
+    <string name="react_hint">Beats and bass move every style. Android calls this access “microphone”, but only the sound level of the phone itself is read. Nothing is recorded.</string>
+    <string name="hdr">HDR glow</string>
+    <string name="hdr_hint">10-bit BT.2020: highlights shine brighter than white. Uses more battery. After switching, set the wallpaper again.</string>
+    <string name="hdr_none">This screen does not report HDR support</string>
+</resources>

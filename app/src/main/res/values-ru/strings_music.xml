@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="style_warp">Гиперпрыжок</string>
+    <string name="style_warp_desc">Звёзды летят навстречу на скорости света.</string>
+    <string name="style_pyramid">Пирамида</string>
+    <string name="style_pyramid_desc">Пирамида из светящихся зёрен вращается в темноте.</string>
+    <string name="style_vortex">Воронка</string>
+    <string name="style_vortex_desc">Всё медленно стекает в воронку.</string>
+    <string name="style_black_hole">Чёрная дыра</string>
+    <string name="style_black_hole_desc">Чёрная дыра искривляет свет своего диска.</string>
+    <string name="style_helix">Спираль</string>
+    <string name="style_helix_desc">Две нити из точек обвивают друг друга.</string>
+    <string name="style_saturn">Сатурн</string>
+    <string name="style_saturn_desc">Планета из точек с кольцами.</string>
+    <string name="style_stars">Созвездия</string>
+    <string name="style_stars_desc">Звёзды находят друг друга и соединяются линиями.</string>
+    <string name="style_flare">Вспышка</string>
+    <string name="style_flare_desc">Одна звезда вспыхивает и разбрасывает искры.</string>
+    <string name="style_terrain">Рельеф</string>
+    <string name="style_terrain_desc">Холмы из точек катятся навстречу.</string>
+    <string name="style_cloth">Полотно</string>
+    <string name="style_cloth_desc">Сеть света, которую тянут невидимые руки.</string>
+    <string name="style_bars">Эквалайзер</string>
+    <string name="style_bars_desc">Спектр песни тонкими полосами.</string>
+    <string name="style_orbit">Орбита</string>
+    <string name="style_orbit_desc">Спектр, свёрнутый в кольцо. На удар от него расходится круг.</string>
+    <string name="style_ascii_donut">ASCII-бублик</string>
+    <string name="style_ascii_donut_desc">Тот самый бублик из символов.</string>
+    <string name="style_ascii_globe">ASCII-планета</string>
+    <string name="style_ascii_globe_desc">Планета из символов медленно вращается.</string>
+    <string name="style_ascii_bars">ASCII-спектр</string>
+    <string name="style_ascii_bars_desc">Спектр песни, набранный в терминале.</string>
+    <string name="style_ascii_eye">ASCII-глаз</string>
+    <string name="style_ascii_eye_desc">Глаз смотрит по сторонам и моргает.</string>
+    <string name="react">Реакция на музыку</string>
+    <string name="react_hint">Бас и удары двигают любой стиль. Android называет этот доступ «микрофон», но читается только громкость самого телефона. Ничего не записывается.</string>
+    <string name="hdr">HDR-свечение</string>
+    <string name="hdr_hint">10 бит, BT.2020: блики ярче белого. Тратит больше батареи. После переключения поставь обои заново.</string>
+    <string name="hdr_none">Экран не сообщает о поддержке HDR</string>
+</resources>

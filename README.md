@@ -1,9 +1,9 @@
 # Lumen
 
 <p align="center">
-<img src="style-saturn.png" width="31%" alt="">
-<img src="style-cloth.png" width="31%" alt="">
-<img src="style-ascii_globe.png" width="31%" alt="">
+<img src="docs/style-saturn.png" width="31%" alt="">
+<img src="docs/style-cloth.png" width="31%" alt="">
+<img src="docs/style-ascii_globe.png" width="31%" alt="">
 </p>
 
 **Your music, on your wall.** Lumen is an Android live wallpaper that paints itself from the song you're playing.
