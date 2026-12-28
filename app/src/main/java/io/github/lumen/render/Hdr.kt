@@ -63,8 +63,11 @@ class HdrPainter private constructor(private val dpy: EGLDisplay, private val ct
         if (s != style && !build(s)) return false
         glUseProgram(program)
         glUniform2f(at("iResolution"), f.width, f.height)
-        for ((n, v) in listOf("iTime" to f.time, "iMotion" to f.motion, "iAmoled" to if (f.amoled) 1f else 0f, "iBeat" to f.beat, "iBass" to f.bass, "iLevel" to f.level, "hdrPeak" to peak)) glUniform1f(at(n), v)
+        for ((n, v) in listOf("iTime" to f.time, "iMotion" to f.motion, "iAmoled" to if (f.amoled) 1f else 0f, "iBeat" to f.beat, "iBass" to f.bass, "iLevel" to f.level, "iFly" to f.fly, "iSpin" to f.spin, "iHue" to f.hue, "iTint" to f.tint, "hdrPeak" to peak)) glUniform1f(at(n), v)
         glUniform1fv(at("iBand"), f.bands.size, f.bands, 0)
+        glUniform2f(at("iDrift"), f.drift[0], f.drift[1]); glUniform2f(at("iWay"), f.way[0], f.way[1]); glUniform2f(at("iTilt"), f.tiltX, f.tiltY)
+        glUniform3f(at("iCut"), f.cut[0], f.cut[1], f.cut[2]); glUniform3fv(at("iHits"), Director.HITS, f.hits, 0)
+        glUniform3f(at("lumenLean"), f.tiltX * Tilt.ROOM * f.width, f.tiltY * Tilt.ROOM * f.width, if (f.leans) 1f + 2 * Tilt.ROOM else 1f)
         for (i in 0..3) color("c$i", f.colors[i])
         color("bg", if (f.amoled) 0 else f.bg); color("accent", f.accent)
         glUniform3f(at("iTouch"), f.touchX, f.touchY, f.touchTime)
@@ -133,7 +136,7 @@ class HdrPainter private constructor(private val dpy: EGLDisplay, private val ct
             .replace("cover.eval(px)", "texture(cover, px / iCover)").replace("half4 main(float2 fc)", "half4 lumen(float2 fc)") + TAIL
 
         private const val HEAD = "#version 300 es\nprecision highp float;\nprecision highp int;\nprecision highp sampler2D;\n#define float2 vec2\n#define float3 vec3\n#define float4 vec4\n" +
-            "#define half float\n#define half2 vec2\n#define half3 vec3\n#define half4 vec4\nout vec4 lumenOut;\nuniform float hdrPeak;\n"
+            "#define half float\n#define half2 vec2\n#define half3 vec3\n#define half4 vec4\nout vec4 lumenOut;\nuniform float hdrPeak;\nuniform vec3 lumenLean;\n"
 
         private const val TAIL = """
 vec3 pq(vec3 nits) {
@@ -142,7 +145,8 @@ vec3 pq(vec3 nits) {
 }
 
 void main() {
-    vec3 s = lumen(vec2(gl_FragCoord.x, iResolution.y - gl_FragCoord.y)).rgb;
+    vec2 mid = 0.5 * iResolution;
+    vec3 s = lumen(mid + (vec2(gl_FragCoord.x, iResolution.y - gl_FragCoord.y) - mid - lumenLean.xy) / lumenLean.z).rgb;
     vec3 l = mix(s / 12.92, pow((s + 0.055) / 1.055, vec3(2.4)), step(vec3(0.04045), s));
     float m = max(l.r, max(l.g, l.b));
     // Dark and middle tones stay as they are; only what already glows goes above white

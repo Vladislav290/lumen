@@ -26,6 +26,19 @@ class Frame {
     var bass = 0f
     var level = 0f
     val bands = FloatArray(Spectrum.BANDS)
+    /** What the song made of the movement, colours and scenes: see [Director]. */
+    var fly = 0f
+    var spin = 0f
+    var hue = 0f
+    var tint = 0f
+    val drift = FloatArray(2)
+    val way = floatArrayOf(0f, 1f)
+    val cut = floatArrayOf(0f, 0f, 1f)
+    val hits = FloatArray(Director.HITS * 3) { 2f }
+    /** Lean of the phone, -1..1, sensitivity included: see [Tilt]. */
+    var leans = false
+    var tiltX = 0f
+    var tiltY = 0f
     /** Last tap in pixels and the animation time it happened; [touchTime] < 0 means none. */
     var touchX = 0f
     var touchY = 0f

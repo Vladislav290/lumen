@@ -9,8 +9,8 @@ import io.github.lumen.data.Style
 object MinimalShaders {
 
     fun source(style: Style): String = when (style) {
-        Style.ASCII -> GLYPHS + ASCII
-        Style.CODE -> GLYPHS + CODE
+        Style.ASCII -> EditShaders.DIRECTOR + GLYPHS + ASCII
+        Style.CODE -> EditShaders.DIRECTOR + GLYPHS + CODE
         Style.DOTS -> DOTS
         Style.LINES -> LINES
         Style.RING -> RING
@@ -116,15 +116,15 @@ half4 main(float2 fc) {
     float2 id = floor(fc / cell);
     float2 q = fract(fc / cell);
     float t = iTime * (0.08 + 0.35 * iMotion);
-    float2 p = id * cell / iResolution.x;
+    float2 p = id * cell / iResolution.x + iDrift * 0.8 + iTilt * 0.08;
     // A slow field of soft waves; brightness picks the glyph.
     float b = 0.5 + 0.5 * sin(p.x * 5.0 + t + 2.0 * sin(p.y * 3.0 - t * 0.7));
     b = b * 0.65 + 0.35 * noise(p * 4.0 + float2(t * 0.5, -t * 0.3));
-    b = smoothstep(0.18, 0.95, b);
+    b = smoothstep(0.18, 0.95, b + 0.22 * iBass - 0.05);
     float g = floor(b * 9.99);
     float ink = glyph(g, q);
     float3 base = float3(bg.rgb) * 0.6;
-    float3 tint = mix(pal(p.y * 1.2 + t * 0.05), float3(accent.rgb), b * 0.6);
+    float3 tint = turned3(mix(pal(p.y * 1.2 + iHue + 40.0), float3(accent.rgb), b * 0.4), iTint);
     float3 col = base + tint * ink * (0.35 + 0.65 * b);
     return finish(col, fc);
 }
@@ -141,14 +141,15 @@ half4 main(float2 fc) {
     float speed = 0.35 + 0.65 * hash(float2(id.x, 3.0));
     float span = rows * (0.6 + 0.8 * hash(float2(id.x, 7.0)));
     float head = mod(t * speed * 6.0 + hash(float2(id.x, 11.0)) * 200.0, rows + span);
-    float dist = head - id.y;
+    // Every other column or so rises instead of falling
+    float dist = head - (hash(float2(id.x, 17.0)) > 0.55 ? rows - id.y : id.y);
     float trail = (dist >= 0.0 && dist < span) ? 1.0 - dist / span : 0.0;
     float flip = floor(t * (1.0 + 3.0 * hash(id)) + hash(id + 5.0) * 10.0);
     float g = 1.0 + floor(hash(id + flip * 0.37) * 8.99);
     float ink = glyph(g, q) * trail;
     float lead = (dist >= 0.0 && dist < 1.0) ? 1.0 : 0.0;
     float3 base = float3(bg.rgb) * 0.5;
-    float3 tint = pal(id.x * 0.11);
+    float3 tint = turned3(pal(id.x * 0.11 + iHue), iTint) * (0.8 + 0.9 * band(abs(id.x / 15.0 - 1.0)));
     float3 col = base + tint * ink * pow(trail, 1.6) * 0.95 + float3(accent.rgb) * glyph(g, q) * lead * 0.9;
     return finish(col, fc);
 }

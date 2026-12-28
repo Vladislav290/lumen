@@ -25,7 +25,7 @@ object VisualShaders {
         Style.ASCII_GLOBE -> MinimalShaders.GLYPHS + CELLS + GLOBE
         Style.ASCII_BARS -> MinimalShaders.GLYPHS + CELLS + ASCII_BARS
         Style.ASCII_EYE -> MinimalShaders.GLYPHS + CELLS + EYE
-        else -> error("$style lives elsewhere")
+        else -> EditShaders.source(style)
     }
 
     /** Flying through stars at the speed of light. */

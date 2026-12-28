@@ -111,10 +111,16 @@ enum class Style {
     BARS, ORBIT,
 
     // More characters: the doughnut, a planet, the spectrum, an eye
-    ASCII_DONUT, ASCII_GLOBE, ASCII_BARS, ASCII_EYE;
+    ASCII_DONUT, ASCII_GLOBE, ASCII_BARS, ASCII_EYE,
+
+    // 0.11: characters cut to the music. The first one plays all the scenes in turn
+    ASCII_EDIT, ASCII_TUNNEL, ASCII_KALEIDO, ASCII_FLOW, ASCII_WEAVE, ASCII_BLOOM, ASCII_GEM,
+
+    /** Rainbow neon folded in mirrors. */
+    DISCO;
 
     /** Styles that are about the music itself. */
-    val visualizer: Boolean get() = this == BARS || this == ORBIT || this == ASCII_BARS
+    val visualizer: Boolean get() = this == BARS || this == ORBIT || this == ASCII_BARS || this >= ASCII_EDIT
 
     /** Styles that paint the album cover itself (the others only use its colours). */
     val usesCover: Boolean get() = this == RIPPLE || this == ASCII_ART

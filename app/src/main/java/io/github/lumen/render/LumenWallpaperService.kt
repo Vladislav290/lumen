@@ -104,7 +104,12 @@ class LumenWallpaperService : WallpaperService() {
         }
 
         /** The ear is open only while somebody can see the result. */
-        private fun listen() = Pulse.want(applicationContext, this, visible && prefs.react && !prefs.off && frame.playing)
+        private fun listen() {
+            Pulse.want(applicationContext, this, visible && prefs.react && !prefs.off && frame.playing)
+            Tilt.want(applicationContext, this, visible && leaning())
+        }
+
+        private fun leaning() = prefs.tilt && !prefs.off && (frame.playing || !prefs.sleepWhenPaused)
 
         private fun closeHdr() { hdr?.release(); hdr = null }
 
@@ -198,7 +203,7 @@ class LumenWallpaperService : WallpaperService() {
             prefs.motion > 0.01f && (frame.playing || !prefs.sleepWhenPaused)
 
         // Off means a plain black wallpaper: nothing to animate, so the frame loop never starts.
-        private fun busy(): Boolean = !prefs.off && (shouldAnimate() || touchActive() || colors.isAnimating || renderer.settling())
+        private fun busy(): Boolean = !prefs.off && (shouldAnimate() || leaning() || touchActive() || colors.isAnimating || renderer.settling())
 
         private fun kick(redraw: Boolean = false) {
             if (!visible || running) return
@@ -258,7 +263,9 @@ class LumenWallpaperService : WallpaperService() {
             frame.saturation = prefs.colorMode.saturation
             frame.amoled = prefs.amoled
             colors.current().copyInto(frame.colors)
-            Pulse.fill(frame, prefs.react && frame.playing)
+            Pulse.fill(frame, prefs.react && frame.playing, prefs.reactPower)
+            Tilt.fill(frame, prefs.tilt, prefs.tiltPower)
+            if (prefs.disco) Disco.paint(frame.colors, frame.hue, frame.time)
             if (glow != null) { if (glow.draw(style, frame, HDR_PEAK)) return else closeHdr() }
             val canvas = runCatching { holder.lockHardwareCanvas() }.getOrNull() ?: return
             try {

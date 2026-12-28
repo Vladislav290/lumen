@@ -37,4 +37,27 @@
     <string name="hdr">HDR glow</string>
     <string name="hdr_hint">10-bit BT.2020: highlights shine brighter than white. Uses more battery. After switching, set the wallpaper again.</string>
     <string name="hdr_none">This screen does not report HDR support</string>
+    <string name="style_ascii_edit">ASCII Edit</string>
+    <string name="style_ascii_edit_desc">Six scenes cut to the song: beats turn the movement, the colours and the scene.</string>
+    <string name="style_ascii_tunnel">ASCII Tunnel</string>
+    <string name="style_ascii_tunnel_desc">A tunnel that flies in, flies out and twists both ways.</string>
+    <string name="style_ascii_kaleido">ASCII Kaleidoscope</string>
+    <string name="style_ascii_kaleido_desc">Six mirrors of characters turning with the song.</string>
+    <string name="style_ascii_flow">ASCII Current</string>
+    <string name="style_ascii_flow_desc">A current that keeps changing direction.</string>
+    <string name="style_ascii_weave">ASCII Threads</string>
+    <string name="style_ascii_weave_desc">Threads of characters running up, down, left and right.</string>
+    <string name="style_ascii_bloom">ASCII Flower</string>
+    <string name="style_ascii_bloom_desc">A flower whose petals are the spectrum.</string>
+    <string name="style_ascii_gem">ASCII Crystal</string>
+    <string name="style_ascii_gem_desc">A cube melting into a crystal and back.</string>
+    <string name="react_power">Music strength</string>
+    <string name="tilt">React to phone movement</string>
+    <string name="tilt_hint">Every style leans with the phone. The sensor works only while the wallpaper is visible.</string>
+    <string name="tilt_none">This phone has no motion sensor</string>
+    <string name="tilt_power">Tilt sensitivity</string>
+    <string name="style_disco">Disco</string>
+    <string name="style_disco_desc">Rainbow neon folding in mirrors. Beats turn it, bend it and send waves through it.</string>
+    <string name="disco">Disco mode</string>
+    <string name="disco_hint">Running rainbow colours in any style. Styles made of the cover keep the colours of the cover.</string>
 </resources>

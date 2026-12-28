@@ -48,11 +48,16 @@ fun StyleCanvas(
     val transition = remember { ColorTransition(palette) }
     LaunchedEffect(palette) { transition.target(palette) }
     val track = NowPlayingRepo.track.collectAsStateWithLifecycle()
-    val react = io.github.lumen.data.LumenSettings.prefs.collectAsStateWithLifecycle().value.react
+    val prefs = io.github.lumen.data.LumenSettings.prefs.collectAsStateWithLifecycle().value
+    val react = prefs.react
+    val lean = prefs.tilt && animate
     val context = androidx.compose.ui.platform.LocalContext.current
     val hear = react && animate && track.value?.isPlaying == true
     androidx.lifecycle.compose.LifecycleStartEffect(hear, frameKey) { io.github.lumen.render.Pulse.want(context, frameKey, hear); onStopOrDispose { io.github.lumen.render.Pulse.want(context, frameKey, false) } }
 
+    androidx.lifecycle.compose.LifecycleStartEffect(lean, frameKey) { io.github.lumen.render.Tilt.want(context, frameKey, lean); onStopOrDispose { io.github.lumen.render.Tilt.want(context, frameKey, false) } }
+
+    val leanNow by rememberUpdatedState(lean)
     val animateNow by rememberUpdatedState(animate && motion > 0.01f)
     var time by remember { mutableFloatStateOf((System.nanoTime() % 50_000_000_000L) / 1e9f) }
     var tick by remember { mutableLongStateOf(0L) }
@@ -65,7 +70,7 @@ fun StyleCanvas(
         var last = 0L
         while (true) {
             val touching = System.nanoTime() < touchUntil[0]
-            if (!animateNow && !touching && !transition.isAnimating && !renderer.settling()) {
+            if (!animateNow && !leanNow && !touching && !transition.isAnimating && !renderer.settling()) {
                 last = 0L
                 delay(120)
                 continue
@@ -106,7 +111,9 @@ fun StyleCanvas(
             frame.track = track.value
             frame.playing = track.value?.isPlaying == true
             transition.current().copyInto(frame.colors)
-            io.github.lumen.render.Pulse.fill(frame, react && frame.playing)
+            io.github.lumen.render.Pulse.fill(frame, react && frame.playing, prefs.reactPower)
+            io.github.lumen.render.Tilt.fill(frame, prefs.tilt, prefs.tiltPower)
+            if (prefs.disco) io.github.lumen.render.Disco.paint(frame.colors, frame.hue, frame.time)
             drawIntoCanvas { renderer.draw(it.nativeCanvas, frame) }
         }
     )

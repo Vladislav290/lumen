@@ -37,4 +37,27 @@
     <string name="hdr">HDR-свечение</string>
     <string name="hdr_hint">10 бит, BT.2020: блики ярче белого. Тратит больше батареи. После переключения поставь обои заново.</string>
     <string name="hdr_none">Экран не сообщает о поддержке HDR</string>
+    <string name="style_ascii_edit">ASCII-эдит</string>
+    <string name="style_ascii_edit_desc">Шесть сцен под песню: удары меняют направление, цвета и саму сцену.</string>
+    <string name="style_ascii_tunnel">ASCII-туннель</string>
+    <string name="style_ascii_tunnel_desc">Туннель летит вперёд и назад и крутится в обе стороны.</string>
+    <string name="style_ascii_kaleido">ASCII-калейдоскоп</string>
+    <string name="style_ascii_kaleido_desc">Шесть зеркал из символов вращаются под песню.</string>
+    <string name="style_ascii_flow">ASCII-течение</string>
+    <string name="style_ascii_flow_desc">Течение, которое всё время меняет направление.</string>
+    <string name="style_ascii_weave">ASCII-нити</string>
+    <string name="style_ascii_weave_desc">Нити символов бегут вверх, вниз, влево и вправо.</string>
+    <string name="style_ascii_bloom">ASCII-цветок</string>
+    <string name="style_ascii_bloom_desc">Цветок, лепестки которого рисует спектр песни.</string>
+    <string name="style_ascii_gem">ASCII-кристалл</string>
+    <string name="style_ascii_gem_desc">Куб перетекает в кристалл и обратно.</string>
+    <string name="react_power">Сила реакции на музыку</string>
+    <string name="tilt">Реакция на движение телефона</string>
+    <string name="tilt_hint">Любой стиль сдвигается за наклоном. Датчик работает, только пока обои видны.</string>
+    <string name="tilt_none">В этом телефоне нет датчика движения</string>
+    <string name="tilt_power">Чувствительность наклона</string>
+    <string name="style_disco">Дискотека</string>
+    <string name="style_disco_desc">Радужный неон складывается в зеркалах. Удары поворачивают его, гнут и пускают по нему волны.</string>
+    <string name="disco">Режим дискотеки</string>
+    <string name="disco_hint">Бегущие цвета радуги в любом стиле. Стили из обложки сохраняют её цвета.</string>
 </resources>

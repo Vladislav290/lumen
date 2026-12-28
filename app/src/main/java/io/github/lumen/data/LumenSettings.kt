@@ -22,6 +22,13 @@ data class Prefs(
     val off: Boolean = false,
     /** Beats and bass move the picture (needs the microphone access, which Android asks for). */
     val react: Boolean = false,
+    /** How strongly music moves the picture, 0..1. */
+    val reactPower: Float = 0.5f,
+    /** Running rainbow colours instead of the colours of the song, in every style. */
+    val disco: Boolean = false,
+    /** The picture leans with the phone, and how much, 0..1. */
+    val tilt: Boolean = false,
+    val tiltPower: Float = 0.5f,
     /** 10-bit HDR surface with highlights above white. */
     val hdr: Boolean = false,
     /** Wallpaper frame rate cap: 30 saves battery, 120 is the smoothest. */
@@ -58,6 +65,10 @@ object LumenSettings {
             amoled = p.getBoolean("amoled", false),
             off = p.getBoolean("off", false),
             react = p.getBoolean("react", false),
+            reactPower = p.getFloat("react_power", 0.5f).coerceIn(0f, 1f),
+            disco = p.getBoolean("disco", false),
+            tilt = p.getBoolean("tilt", false),
+            tiltPower = p.getFloat("tilt_power", 0.5f).coerceIn(0f, 1f),
             hdr = p.getBoolean("hdr", false),
             fps = p.getInt("fps", 60).takeIf { it in Prefs.FPS_OPTIONS } ?: 60,
             custom = if (p.contains("cus_bg")) TrackPalette(
@@ -82,6 +93,10 @@ object LumenSettings {
             ?.putBoolean("amoled", next.amoled)
             ?.putBoolean("off", next.off)
             ?.putBoolean("react", next.react)
+            ?.putFloat("react_power", next.reactPower)
+            ?.putBoolean("disco", next.disco)
+            ?.putBoolean("tilt", next.tilt)
+            ?.putFloat("tilt_power", next.tiltPower)
             ?.putBoolean("hdr", next.hdr)
             ?.putInt("fps", next.fps)
             ?.apply()

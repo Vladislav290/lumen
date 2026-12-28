@@ -1,15 +1,15 @@
 # Lumen
 
 <p align="center">
+<img src="docs/disco-2.png" width="31%" alt="">
+<img src="docs/edit-1.png" width="31%" alt="">
 <img src="docs/style-saturn.png" width="31%" alt="">
-<img src="docs/style-cloth.png" width="31%" alt="">
-<img src="docs/style-ascii_globe.png" width="31%" alt="">
 </p>
 
 **Your music, on your wall.** Lumen is an Android live wallpaper that paints itself from the song you're playing.
 It works with Spotify, TIDAL, Apple Music, YouTube Music, and any other player that publishes a media session.
 
-> Status: early (v0.5). Six styles.
+> Status: early (v0.11). 58 styles.
 
 ## Styles
 
@@ -24,12 +24,17 @@ Every style is one AGSL shader: a single draw call per frame, painted in the col
 | **Halftone** | A dot-matrix vortex with rings rolling into a glowing core. |
 | **Ripple** | The cover under water. Rings spread on their own and wherever you tap the home screen. |
 
+The gallery has many more: light on black, visualizers, minimal and ASCII styles. **ASCII Edit** cuts six scenes to the song: beats turn the movement around, change the colours and bring in the next scene. **Disco** is rainbow neon folded in mirrors.
+
 Every style follows the same rules. It renders only while visible, sleeps on pause (optional), and glides between palettes when the song changes.
 
 **Material You from the song (optional).** Lumen reports the song's colours to the system (`WallpaperColors`), so the keyboard and other dynamic-colour apps follow the music. Android applies a live wallpaper's colour change the next time the screen turns off, so nothing flickers mid-use.
 
 ## Highlights
 
+- **Reacts to music (optional).** Beats, bass and the spectrum move every style, with a strength slider.
+- **Reacts to the phone (optional).** The picture leans with the phone, with a sensitivity slider. The sensor is on only while the wallpaper is visible.
+- **Disco mode (optional).** Running rainbow colours in any style.
 - **GPU-only rendering.** Each style is a single AGSL `RuntimeShader`, one draw call per frame.
 - **30, 60 or 120 fps.** The wallpaper asks the display for the chosen rate while it animates (`Surface.setFrameRate`) and lets it drop when idle. The system refresh-rate setting is still the ceiling.
 - **AMOLED black.** Dark areas become true #000000, so those pixels switch off.

@@ -19,6 +19,8 @@ class Spectrum {
     var level = 0f; private set
     /** 1 at a beat, fading within half a second. */
     var beat = 0f; private set
+    /** Beats heard so far. */
+    var beats = 0; private set
 
     private val aim = FloatArray(BANDS)
     private var aimBass = 0f
@@ -51,7 +53,7 @@ class Spectrum {
         peak = max(max(top, peak * 0.992f), 0.05f)
         if (top < 0.02f) aim.fill(0f) else for (b in 0 until BANDS) aim[b] = (aim[b] / peak).coerceIn(0f, 1f).pow(1.35f)
         aimBass = (aim[0] + aim[1] + aim[2] + aim[3]) / 4
-        if (aimBass > 0.42f && aimBass > mean * 1.32f && sinceBeat > 0.24f) { beat = 1f; sinceBeat = 0f }
+        if (aimBass > 0.42f && aimBass > mean * 1.32f && sinceBeat > 0.24f) { beat = 1f; beats++; sinceBeat = 0f }
         mean += (aimBass - mean) * 0.12f
     }
 
@@ -85,6 +87,7 @@ class Spectrum {
  */
 object Pulse {
     private val spectrum = Spectrum()
+    private val director = Director()
     private var ear: Visualizer? = null
     private val users = HashSet<Any>()
     private var lastNs = 0L
@@ -134,16 +137,28 @@ object Pulse {
     }
 
     /** Copies the picture of this moment into [f]. Several canvases may ask within one frame. */
-    fun fill(f: Frame, on: Boolean) = synchronized(spectrum) {
+    fun fill(f: Frame, on: Boolean, power: Float = 0.5f) = synchronized(spectrum) {
         val now = System.nanoTime()
         val dt = if (lastNs == 0L) 0f else ((now - lastNs) / 1e9f).coerceIn(0f, 0.1f)
         lastNs = now
         if (!hearing) spectrum.silence()
         spectrum.step(dt)
+        // 0.5 is the plain signal, 0 a hint of it, 1 almost twice as much
+        val k = 0.2f + 1.6f * power
+        director.step(dt, f.motion, (spectrum.bass * k).coerceAtMost(1f), (spectrum.level * k).coerceAtMost(1f), spectrum.beats)
+        direct(f)
         if (on && !spectrum.quiet) {
-            spectrum.bands.copyInto(f.bands)
-            f.bass = spectrum.bass; f.beat = spectrum.beat; f.level = spectrum.level
+            for (i in f.bands.indices) f.bands[i] = (spectrum.bands[i] * k).coerceAtMost(1f)
+            f.bass = (spectrum.bass * k).coerceAtMost(1f); f.beat = (spectrum.beat * k).coerceAtMost(1f); f.level = (spectrum.level * k).coerceAtMost(1f)
         } else calm(f)
+    }
+
+    private fun direct(f: Frame) {
+        f.fly = director.fly; f.spin = director.spin; f.hue = director.hue; f.tint = director.tint
+        f.drift[0] = director.driftX; f.drift[1] = director.driftY
+        f.way[0] = director.wayX; f.way[1] = director.wayY
+        f.cut[0] = director.from.toFloat(); f.cut[1] = director.to.toFloat(); f.cut[2] = director.cut
+        director.hits.copyInto(f.hits)
     }
 
     /** Without music the bars breathe a little, so a visualizer is never a dead line. */

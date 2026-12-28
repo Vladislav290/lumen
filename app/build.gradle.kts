@@ -14,8 +14,8 @@ android {
         // AGSL RuntimeShader needs Android 13.
         minSdk = 33
         targetSdk = 36
-        versionCode = 10
-        versionName = "0.10.0"
+        versionCode = 11
+        versionName = "0.11.0"
     }
 
     buildTypes {
@@ -42,6 +42,8 @@ android {
         unitTests.all {
             it.systemProperty("shots", rootProject.file("shots").absolutePath)
             it.maxHeapSize = "1500m"
+            // The shots are painted by the processor: two at a time leave room for the rest of the PC
+            it.maxParallelForks = 2
         }
     }
 }

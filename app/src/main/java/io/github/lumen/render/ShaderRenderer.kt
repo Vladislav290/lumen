@@ -42,6 +42,15 @@ class ShaderRenderer(private val style: Style) : StyleRenderer {
         f1("iBass", f.bass)
         f1("iLevel", f.level)
         if ("iBand" in has) s.setFloatUniform("iBand", f.bands)
+        f1("iFly", f.fly)
+        f1("iSpin", f.spin)
+        f1("iHue", f.hue)
+        f1("iTint", f.tint)
+        f2("iDrift", f.drift[0], f.drift[1])
+        f2("iWay", f.way[0], f.way[1])
+        f2("iTilt", f.tiltX, f.tiltY)
+        if ("iCut" in has) s.setFloatUniform("iCut", f.cut)
+        if ("iHits" in has) s.setFloatUniform("iHits", f.hits)
         for ((i, name) in COLOR_NAMES.withIndex()) {
             if (name !in has) continue
             // AMOLED: the background is true black, so every dark area switches the pixels off.
@@ -51,7 +60,13 @@ class ShaderRenderer(private val style: Style) : StyleRenderer {
         if (style.usesCover) bindCover(s, f)
         if ("iTouch" in has) s.setFloatUniform("iTouch", f.touchX, f.touchY, f.touchTime)
         paint.shader = s
+        if (!f.leans) { canvas.drawPaint(paint); return }
+        // Leaning the phone slides the whole picture, whatever the style
+        val k = canvas.save()
+        canvas.translate(f.tiltX * Tilt.ROOM * f.width, f.tiltY * Tilt.ROOM * f.width)
+        canvas.scale(1f + 2 * Tilt.ROOM, 1f + 2 * Tilt.ROOM, f.width / 2, f.height / 2)
         canvas.drawPaint(paint)
+        canvas.restoreToCount(k)
     }
 
     private fun bindCover(s: RuntimeShader, f: Frame) {
@@ -111,7 +126,10 @@ class ShaderRenderer(private val style: Style) : StyleRenderer {
             tryIt("iCover") { s.setFloatUniform("iCover", 1f, 1f) }
             tryIt("iBand") { s.setFloatUniform("iBand", FloatArray(Spectrum.BANDS)) }
             tryIt("iTouch") { s.setFloatUniform("iTouch", 0f, 0f, -1f) }
-            for (n in listOf("iTime", "iMotion", "iSat", "iAmoled", "iBeat", "iBass", "iLevel")) tryIt(n) { s.setFloatUniform(n, 0f) }
+            for (n in listOf("iDrift", "iWay", "iTilt")) tryIt(n) { s.setFloatUniform(n, 0f, 0f) }
+            tryIt("iCut") { s.setFloatUniform("iCut", FloatArray(3)) }
+            tryIt("iHits") { s.setFloatUniform("iHits", FloatArray(Director.HITS * 3)) }
+            for (n in listOf("iFly", "iSpin", "iHue", "iTint", "iTime", "iMotion", "iSat", "iAmoled", "iBeat", "iBass", "iLevel")) tryIt(n) { s.setFloatUniform(n, 0f) }
             for (n in COLOR_NAMES) tryIt(n) { s.setColorUniform(n, 0) }
             return found
         }

@@ -28,6 +28,7 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -139,6 +140,14 @@ private val Style.titleRes
         Style.ASCII_GLOBE -> R.string.style_ascii_globe
         Style.ASCII_BARS -> R.string.style_ascii_bars
         Style.ASCII_EYE -> R.string.style_ascii_eye
+        Style.ASCII_EDIT -> R.string.style_ascii_edit
+        Style.ASCII_TUNNEL -> R.string.style_ascii_tunnel
+        Style.ASCII_KALEIDO -> R.string.style_ascii_kaleido
+        Style.ASCII_FLOW -> R.string.style_ascii_flow
+        Style.ASCII_WEAVE -> R.string.style_ascii_weave
+        Style.ASCII_BLOOM -> R.string.style_ascii_bloom
+        Style.ASCII_GEM -> R.string.style_ascii_gem
+        Style.DISCO -> R.string.style_disco
     }
 
 private val Style.descRes
@@ -193,6 +202,14 @@ private val Style.descRes
         Style.ASCII_GLOBE -> R.string.style_ascii_globe_desc
         Style.ASCII_BARS -> R.string.style_ascii_bars_desc
         Style.ASCII_EYE -> R.string.style_ascii_eye_desc
+        Style.ASCII_EDIT -> R.string.style_ascii_edit_desc
+        Style.ASCII_TUNNEL -> R.string.style_ascii_tunnel_desc
+        Style.ASCII_KALEIDO -> R.string.style_ascii_kaleido_desc
+        Style.ASCII_FLOW -> R.string.style_ascii_flow_desc
+        Style.ASCII_WEAVE -> R.string.style_ascii_weave_desc
+        Style.ASCII_BLOOM -> R.string.style_ascii_bloom_desc
+        Style.ASCII_GEM -> R.string.style_ascii_gem_desc
+        Style.DISCO -> R.string.style_disco_desc
     }
 
 @Composable
@@ -458,7 +475,31 @@ private fun EditorControls(
         Column(modifier) {
             Text(stringResource(style.titleRes), fontSize = 26.sp, fontWeight = FontWeight.Medium, color = Ink)
             Text(stringResource(style.descRes), style = MaterialTheme.typography.bodySmall, color = Ink.copy(alpha = 0.7f))
-            VSpace(14)
+            VSpace(10)
+            // The settings scroll, the button below always stays in reach
+            Column(Modifier.heightIn(max = (androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp * 0.38f).dp).verticalScroll(rememberScrollState())) {
+            val context = LocalContext.current
+            val ask = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.RequestPermission()) { yes -> LumenSettings.update { it.copy(react = yes) } }
+            val hears = prefs.react && io.github.lumen.render.Pulse.allowed(context)
+            SettingSwitch(
+                title = stringResource(R.string.react),
+                hint = stringResource(R.string.react_hint),
+                checked = hears,
+            ) { v -> if (v && !io.github.lumen.render.Pulse.allowed(context)) ask.launch(android.Manifest.permission.RECORD_AUDIO) else LumenSettings.update { it.copy(react = v) } }
+            if (hears) Power(stringResource(R.string.react_power), prefs.reactPower) { v -> LumenSettings.update { it.copy(reactPower = v) } }
+            SettingSwitch(
+                title = stringResource(R.string.disco),
+                hint = stringResource(R.string.disco_hint),
+                checked = prefs.disco,
+            ) { v -> LumenSettings.update { it.copy(disco = v) } }
+            val sensor = remember { io.github.lumen.render.Tilt.exists(context) }
+            SettingSwitch(
+                title = stringResource(R.string.tilt),
+                hint = stringResource(if (sensor) R.string.tilt_hint else R.string.tilt_none),
+                checked = prefs.tilt && sensor,
+            ) { v -> if (sensor) LumenSettings.update { it.copy(tilt = v) } }
+            if (prefs.tilt && sensor) Power(stringResource(R.string.tilt_power), prefs.tiltPower) { v -> LumenSettings.update { it.copy(tiltPower = v) } }
+            VSpace(10)
             Text(stringResource(R.string.colors), style = MaterialTheme.typography.labelLarge, color = Ink.copy(alpha = 0.7f))
             VSpace(8)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -496,13 +537,6 @@ private fun EditorControls(
                     }
                 }
                 VSpace(6)
-                val context = LocalContext.current
-                val ask = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.RequestPermission()) { yes -> LumenSettings.update { it.copy(react = yes) } }
-                SettingSwitch(
-                    title = stringResource(R.string.react),
-                    hint = stringResource(R.string.react_hint),
-                    checked = prefs.react && io.github.lumen.render.Pulse.allowed(context),
-                ) { v -> if (v && !io.github.lumen.render.Pulse.allowed(context)) ask.launch(android.Manifest.permission.RECORD_AUDIO) else LumenSettings.update { it.copy(react = v) } }
                 val glows = remember { io.github.lumen.render.HdrPainter.screen(context.display) }
                 SettingSwitch(
                     title = stringResource(R.string.hdr),
@@ -524,6 +558,7 @@ private fun EditorControls(
                     hint = stringResource(R.string.sleep_when_paused_hint),
                     checked = prefs.sleepWhenPaused,
                 ) { v -> LumenSettings.update { it.copy(sleepWhenPaused = v) } }
+            }
             }
             VSpace(16)
             val current = wallpaperActive && prefs.style == style
@@ -557,6 +592,12 @@ private fun PrimaryButton(text: String, onClick: () -> Unit, done: Boolean = fal
         }
         Text(text, style = MaterialTheme.typography.titleMedium)
     }
+}
+
+@Composable
+private fun Power(title: String, value: Float, onChange: (Float) -> Unit) {
+    Text(title, style = MaterialTheme.typography.labelLarge, color = Ink.copy(alpha = 0.7f))
+    Slider(value = value, onValueChange = onChange)
 }
 
 @Composable
